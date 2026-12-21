@@ -46,40 +46,97 @@
     <!-- HEADER / NAVIGATION -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <!-- Logo & Name -->
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-teal-400 flex items-center justify-center text-white shadow-md">
-                        <i class="fa-solid fa-feather-pointed text-xl"></i>
-                    </div>
+            <div class="flex items-center justify-between h-16 gap-4">
+                <!-- Left: Logo & Name -->
+                <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="navigateTo('home')">
+                        <img src="grnd-logo.png" alt="GRND Steno Learning Hub"
+                        class="h-11 sm:h-12 w-auto object-contain">
                     <div>
                         <span class="font-bold text-lg leading-tight text-slate-900 block">GRND Steno</span>
                         <span class="text-xs text-brand-600 font-semibold tracking-wider uppercase block">Learning Hub</span>
                     </div>
                 </div>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex space-x-1 lg:space-x-6 items-center">
-                    <button onclick="navigateTo('home')" id="nav-home" class="tab-btn active px-3 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
+                <!-- Center: Desktop Navigation -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-5 items-center">
+                    <button onclick="navigateTo('home')" id="nav-home" class="tab-btn active px-2.5 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
                         <i class="fa-solid fa-house mr-1.5"></i> Home
                     </button>
-                    <button onclick="navigateTo('lessons')" id="nav-lessons" class="tab-btn px-3 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
-                        <i class="fa-solid fa-book-open mr-1.5"></i> Lessons & Core
+                    <button onclick="navigateTo('lessons')" id="nav-lessons" class="tab-btn px-2.5 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
+                        <i class="fa-solid fa-book-open mr-1.5"></i> Lessons &amp; Core
                     </button>
-                    <button onclick="navigateTo('practice')" id="nav-practice" class="tab-btn px-3 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
+                    <button onclick="navigateTo('practice')" id="nav-practice" class="tab-btn px-2.5 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
                         <i class="fa-solid fa-pen-nib mr-1.5"></i> Practice Zone
                     </button>
-                    <button onclick="navigateTo('tips')" id="nav-tips" class="tab-btn px-3 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
-                        <i class="fa-solid fa-lightbulb mr-1.5"></i> Tips & Guidance
+                    <button onclick="navigateTo('updates')" id="nav-updates" class="tab-btn px-2.5 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
+                        <i class="fa-solid fa-bell mr-1.5"></i> Updates
                     </button>
-                    <button onclick="navigateTo('about')" id="nav-about" class="tab-btn px-3 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
+                    <button onclick="navigateTo('about')" id="nav-about" class="tab-btn px-2.5 py-5 text-sm text-slate-600 hover:text-brand-600 transition">
                         <i class="fa-solid fa-users mr-1.5"></i> About Us
                     </button>
                 </nav>
 
-                <!-- Mobile Menu Button -->
-                <div class="flex items-center md:hidden">
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                <!-- Far Right: Guest Sign In OR Logged-In Profile Dropdown -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- Shown when logged out -->
+                    <div id="guest-auth-controls" class="hidden items-center gap-2">
+                        <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">Guest</span>
+                        <button type="button" onclick="openAuthModal('login')"
+                            class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                        </button>
+                    </div>
+
+                    <!-- Shown when logged in: Larger Extendable Profile Trigger + Dropdown -->
+                    <div id="user-profile-menu" class="relative hidden">
+                        <button type="button" id="profile-trigger-btn" onclick="toggleProfileDropdown(event)"
+                            aria-expanded="false"
+                            class="flex items-center gap-3 pl-2 pr-4 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 shadow-sm transition cursor-pointer">
+                            <div id="header-avatar-frame" class="avatar-frame border-default shrink-0">
+                                <img id="header-avatar-img" src="" alt="Profile avatar" class="w-9 h-9">
+                            </div>
+                            <div class="hidden sm:block text-left leading-tight">
+                                <span id="header-user-name" class="text-sm font-bold text-slate-800 block max-w-[150px] truncate">User</span>
+                                <span id="header-user-role" class="text-[11px] font-semibold uppercase tracking-wide text-brand-600 block">Student</span>
+                            </div>
+                            <i id="profile-chevron" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform duration-200 ml-0.5"></i>
+                        </button>
+
+                        <!-- Extendable Dropdown Options -->
+                        <div id="profile-dropdown"
+                            class="hidden absolute right-0 mt-2.5 w-72 rounded-2xl bg-white border border-slate-200 shadow-xl py-2.5 z-50 origin-top-right">
+                            <div class="px-4 py-3 border-b border-slate-100 flex items-center gap-3.5">
+                                <div id="dropdown-avatar-frame" class="avatar-frame border-default shrink-0">
+                                    <img id="dropdown-avatar-img" src="" alt="Profile avatar" class="w-11 h-11">
+                                </div>
+                                <div class="min-w-0">
+                                    <p id="dropdown-user-name" class="text-base font-bold text-slate-900 truncate">User Name</p>
+                                    <p id="dropdown-user-email" class="text-xs text-slate-500 truncate">user@example.com</p>
+                                </div>
+                            </div>
+
+                            <div class="py-1.5">
+                                <button type="button" onclick="openEditProfilePage()"
+                                    class="w-full px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-user-pen w-4 text-brand-600"></i> Edit Profile
+                                </button>
+                                <button type="button" onclick="openPreferencesPage()"
+                                    class="w-full px-4 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700 flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-sliders w-4 text-slate-500"></i> Account &amp; Preferences
+                                </button>
+                            </div>
+
+                            <div class="pt-1.5 mt-1 border-t border-slate-100">
+                                <button type="button" onclick="logoutLocal(); closeProfileDropdown()"
+                                    class="w-full px-4 py-2.5 text-left text-sm font-bold text-red-600 hover:bg-red-50 flex items-center gap-3 transition">
+                                    <i class="fa-solid fa-right-from-bracket w-4"></i> Log Out
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none md:hidden">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
@@ -92,22 +149,251 @@
                 <i class="fa-solid fa-house w-6"></i> Home
             </button>
             <button onclick="navigateTo('lessons'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-slate-700 hover:bg-brand-50 hover:text-brand-600 font-medium">
-                <i class="fa-solid fa-book-open w-6"></i> Lessons & Core
+                <i class="fa-solid fa-book-open w-6"></i> Lessons &amp; Core
             </button>
             <button onclick="navigateTo('practice'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-slate-700 hover:bg-brand-50 hover:text-brand-600 font-medium">
                 <i class="fa-solid fa-pen-nib w-6"></i> Practice Zone
             </button>
-            <button onclick="navigateTo('tips'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-slate-700 hover:bg-brand-50 hover:text-brand-600 font-medium">
-                <i class="fa-solid fa-lightbulb w-6"></i> Tips & Guidance
+            <button onclick="navigateTo('updates'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-slate-700 hover:bg-brand-50 hover:text-brand-600 font-medium">
+                <i class="fa-solid fa-bell w-6"></i> Updates
             </button>
             <button onclick="navigateTo('about'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-slate-700 hover:bg-brand-50 hover:text-brand-600 font-medium">
                 <i class="fa-solid fa-users w-6"></i> About Us
             </button>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between px-3">
+                <span id="mobile-auth-status" class="text-xs font-semibold text-slate-500">Guest Mode</span>
+                <button type="button" id="mobile-auth-action-btn" onclick="openAuthModal('login'); toggleMobileMenu()"
+                    class="px-3 py-1.5 bg-brand-600 text-white rounded-lg text-xs font-bold">
+                    Sign In
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- ================= EDIT PROFILE & STATS PAGE ================= -->
+        <section id="section-profile" class="section-view hidden min-w-0">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">My Account &amp; Progress</h2>
+                        <p class="text-slate-600 text-sm mt-1">Track your shorthand stats, unlock avatar borders, and customize your profile.</p>
+                    </div>
+                    <button type="button" onclick="navigateTo('home')"
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Back to Hub
+                    </button>
+                </div>
+
+                <!-- Performance Stats Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fastest Typing</p>
+                        <p id="stat-best-wpm" class="text-2xl font-extrabold text-orange-500 mt-1">0 WPM</p>
+                        <p id="stat-wpm-hint" class="text-[11px] text-slate-500 mt-1">Hit 50 WPM for Fire Border!</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Best Accuracy</p>
+                        <p id="stat-best-accuracy" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</p>
+                        <p class="text-[11px] text-slate-500 mt-1">98%+ unlocks Precision Border</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Completed Lessons</p>
+                        <p id="stat-lessons-done" class="text-2xl font-extrabold text-brand-600 mt-1">0 / 30</p>
+                        <p class="text-[11px] text-slate-500 mt-1">5+ unlocks Scholar Border</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tests Completed</p>
+                        <p id="stat-tests-done" class="text-2xl font-extrabold text-violet-600 mt-1">0</p>
+                        <p id="stat-member-since" class="text-[11px] text-slate-500 mt-1">Member since —</p>
+                    </div>
+                </div>
+
+                <!-- Unlockable Profile Borders -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">
+                                <i class="fa-solid fa-fire text-orange-500 mr-2"></i>Profile Picture Borders
+                            </h3>
+                            <p class="text-xs text-slate-500">Achieve typing and lesson milestones to unlock animated avatar frames.</p>
+                        </div>
+                        <button type="button" onclick="demoBoostStats()"
+                            class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-[11px] font-bold transition">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Demo: Unlock Fire Border (55 WPM)
+                        </button>
+                    </div>
+                    <div id="border-picker-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- Edit Profile Form -->
+                <form id="edit-profile-form" onsubmit="handleSaveProfile(event)" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-slate-100">
+                        <div id="edit-avatar-frame" class="avatar-frame border-default shrink-0">
+                            <img id="edit-avatar-preview" src="" alt="Profile preview" class="w-24 h-24">
+                        </div>
+                        <div class="space-y-3 text-center sm:text-left flex-1 min-w-0">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Profile Picture</h3>
+                                <p class="text-xs text-slate-500">Choose a default avatar or upload an image from your computer.</p>
+                            </div>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                                <button type="button" onclick="selectPresetAvatar('sky')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 transition">
+                                    Sky Default
+                                </button>
+                                <button type="button" onclick="selectPresetAvatar('emerald')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">
+                                    Emerald Default
+                                </button>
+                                <button type="button" onclick="selectPresetAvatar('violet')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-50 text-violet-700 hover:bg-violet-100 transition">
+                                    Violet Default
+                                </button>
+                                <label class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white cursor-pointer transition">
+                                    <i class="fa-solid fa-upload mr-1"></i> Upload Photo
+                                    <input type="file" id="avatar-file-input" accept="image/*" onchange="handleAvatarUpload(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Display Name</label>
+                            <input id="edit-profile-name" type="text" required
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Role</label>
+                            <select id="edit-profile-role"
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-brand-500 bg-white">
+                                <option value="student">Student</option>
+                                <option value="instructor">Instructor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Short Bio / Shorthand Goal</label>
+                        <textarea id="edit-profile-bio" rows="3" placeholder="e.g. PASOA student practicing 60 WPM dictation and brief forms..."
+                            class="w-full rounded-xl border border-slate-200 p-3 text-sm outline-none focus:border-brand-500"></textarea>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <span id="profile-save-status" class="text-xs font-semibold text-emerald-600"></span>
+                        <button type="submit"
+                            class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-bold transition shadow-sm">
+                            <i class="fa-solid fa-check mr-1.5"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= ACCOUNT & PREFERENCES PAGE ================= -->
+        <section id="section-preferences" class="section-view hidden min-w-0">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Account &amp; Preferences</h2>
+                        <p class="text-slate-600 text-sm mt-1">Manage your dictation defaults, account password, and local demo data.</p>
+                    </div>
+                    <button type="button" onclick="navigateTo('home')"
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Back to Hub
+                    </button>
+                </div>
+
+                <!-- Practice Defaults -->
+                <form onsubmit="handleSavePreferences(event)" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                    <h3 class="text-base font-bold text-slate-900">
+                        <i class="fa-solid fa-sliders text-brand-600 mr-2"></i>Practice Preferences
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">
+                                Default Dictation Speed: <span id="pref-wpm-label" class="text-brand-600 font-bold">60 WPM</span>
+                            </label>
+                            <input id="pref-default-wpm" type="range" min="40" max="120" step="5" value="60"
+                                oninput="document.getElementById('pref-wpm-label').textContent = this.value + ' WPM'"
+                                class="w-full accent-brand-600">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+                                <span>40 WPM</span><span>80 WPM</span><span>120 WPM</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Daily Practice Goal</label>
+                            <select id="pref-daily-goal"
+                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm bg-white outline-none focus:border-brand-500">
+                                <option value="15">15 minutes / day</option>
+                                <option value="30" selected>30 minutes / day</option>
+                                <option value="45">45 minutes / day</option>
+                                <option value="60">60 minutes / day</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                        <span id="pref-save-status" class="text-xs font-semibold text-emerald-600"></span>
+                        <button type="submit"
+                            class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition shadow-sm">
+                            <i class="fa-solid fa-check mr-1.5"></i> Save Preferences
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Account Info & Change Password -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-base font-bold text-slate-900">
+                        <i class="fa-solid fa-shield-halved text-slate-600 mr-2"></i>Account &amp; Password
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <div>
+                            <span class="text-slate-400 font-semibold uppercase tracking-wide block">Signed-in Email</span>
+                            <span id="pref-account-email" class="text-slate-800 font-bold text-sm mt-0.5 block">—</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 font-semibold uppercase tracking-wide block">Account Role</span>
+                            <span id="pref-account-role" class="text-brand-600 font-bold text-sm uppercase mt-0.5 block">—</span>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleChangePassword(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end pt-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Current Password</label>
+                            <input id="pref-current-pw" type="password" required placeholder="Current password"
+                                class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">New Password</label>
+                            <input id="pref-new-pw" type="password" required minlength="6" placeholder="Min. 6 characters"
+                                class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-500">
+                        </div>
+                        <button type="submit"
+                            class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition">
+                            Update Password
+                        </button>
+                    </form>
+                    <p id="pw-change-status" class="text-xs font-semibold"></p>
+                </div>
+
+                <!-- Reset Local Demo Data -->
+                <div class="bg-red-50/70 p-5 rounded-2xl border border-red-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-sm font-bold text-red-800">Reset Local Demo Data</h3>
+                        <p class="text-xs text-red-600 mt-0.5">Clears saved accounts, preferences, and active session on this browser so you can start fresh for a presentation.</p>
+                    </div>
+                    <button type="button" onclick="resetLocalDemoData()"
+                        class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition shrink-0">
+                        <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset Demo Data
+                    </button>
+                </div>
+            </div>
+        </section>
 
         <!-- ================= PAGE 1: HOME PAGE ================= -->
         <section id="section-home" class="section-view space-y-12">
@@ -176,7 +462,7 @@
                     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Lessons & Core Curriculum</h2>
                     <p class="text-slate-600 text-sm mt-1">Explore our 6 structured chapters comprising 30 comprehensive shorthand lessons.</p>
                 </div>
-                <a href="lesson1.html" target="_blank" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition flex items-center shadow-sm">
+                <a href="chapter1/lesson1.html" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition flex items-center shadow-sm">
                     <i class="fa-solid fa-book-bookmark mr-2"></i> View Chapter 1 Manual Scans
                 </a>
             </div>
@@ -260,27 +546,27 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
                         <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 7</span><h4 class="text-lg font-bold text-slate-900">The OO, U, and W Vowel Series</h4><p class="text-slate-600 text-sm">Deepening vowel accuracy and mastering deep hook angles.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 7</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="chapter 2/lesson7.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 7</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
                         <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 8</span><h4 class="text-lg font-bold text-slate-900">Expressing R and L Consonant Curves</h4><p class="text-slate-600 text-sm">Gentle upward curves representing R and L with proper slope angles.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 8</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="chapter 2/lesson8.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 8</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
                         <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 9</span><h4 class="text-lg font-bold text-slate-900">Shallow Forward Curves (K and G)</h4><p class="text-slate-600 text-sm">Practicing shallow horizontal curves for high-frequency K and G sounds.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 9</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="chapter 2/lesson9.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 9</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
                         <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 10</span><h4 class="text-lg font-bold text-slate-900">Chapter 2 Review & Dictation Drills</h4><p class="text-slate-600 text-sm">Consolidating curves and short words into timed reading exercises.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 10</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="chapter 2/lesson10.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 10</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
                         <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 11</span><h4 class="text-lg font-bold text-slate-900">Chapter 2 Review & Dictation Drills</h4><p class="text-slate-600 text-sm">Consolidating curves and short words into timed reading exercises.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 11</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="chapter 2/lesson11.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 11</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
                         <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 12</span><h4 class="text-lg font-bold text-slate-900">Chapter 2 Review & Dictation Drills</h4><p class="text-slate-600 text-sm">Consolidating curves and short words into timed reading exercises.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 12</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="chapter 2/lesson12.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 12</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -293,24 +579,28 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 11</span><h4 class="text-lg font-bold text-slate-900">Consonant Blends (PR and PL)</h4><p class="text-slate-600 text-sm">Joining consonant strokes seamlessly without lifting the pen.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 11</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 13</span><h4 class="text-lg font-bold text-slate-900">Consonant Blends (PR and PL)</h4><p class="text-slate-600 text-sm">Joining consonant strokes seamlessly without lifting the pen.</p></div>
+                        <a href="chapter 3/lesson13.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 13</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 12</span><h4 class="text-lg font-bold text-slate-900">Consonant Blends (TR and DR)</h4><p class="text-slate-600 text-sm">Mastering sharp upward and downward slant transitions.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 12</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 14</span><h4 class="text-lg font-bold text-slate-900">Consonant Blends (TR and DR)</h4><p class="text-slate-600 text-sm">Mastering sharp upward and downward slant transitions.</p></div>
+                        <a href="chapter 3/lesson14.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 14</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 13</span><h4 class="text-lg font-bold text-slate-900">Consonant Blends (BR and BL)</h4><p class="text-slate-600 text-sm">Building fluid reflex motion for frequent office terminology.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 13</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 15</span><h4 class="text-lg font-bold text-slate-900">Consonant Blends (BR and BL)</h4><p class="text-slate-600 text-sm">Building fluid reflex motion for frequent office terminology.</p></div>
+                        <a href="chapter 3/lesson15.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 15</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 14</span><h4 class="text-lg font-bold text-slate-900">Ending Blends (MP and NT)</h4><p class="text-slate-600 text-sm">Abbreviating common word endings for rapid transcription speed.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 14</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 16</span><h4 class="text-lg font-bold text-slate-900">Ending Blends (MP and NT)</h4><p class="text-slate-600 text-sm">Abbreviating common word endings for rapid transcription speed.</p></div>
+                        <a href="chapter 3/lesson16.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 16</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 15</span><h4 class="text-lg font-bold text-slate-900">Chapter 3 Speed & Fluency Drills</h4><p class="text-slate-600 text-sm">Timed transcription practice focusing on unhesitating blend execution.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 15</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 17</span><h4 class="text-lg font-bold text-slate-900">Chapter 3 Speed & Fluency Drills</h4><p class="text-slate-600 text-sm">Timed transcription practice focusing on unhesitating blend execution.</p></div>
+                        <a href="chapter 3/lesson17.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 17</span><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 18</span><h4 class="text-lg font-bold text-slate-900">Chapter 3 Speed & Fluency Drills</h4><p class="text-slate-600 text-sm">Timed transcription practice focusing on unhesitating blend execution.</p></div>
+                        <a href="chapter 3/lesson18.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 18</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -323,24 +613,28 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 16</span><h4 class="text-lg font-bold text-slate-900">Essential Pronouns & Articles</h4><p class="text-slate-600 text-sm">Brief forms for I, you, he, she, the, and a.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 16</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 19</span><h4 class="text-lg font-bold text-slate-900">Essential Pronouns & Articles</h4><p class="text-slate-600 text-sm">Brief forms for I, you, he, she, the, and a.</p></div>
+                        <a href="chapter 4/lesson19.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 19</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 17</span><h4 class="text-lg font-bold text-slate-900">Common Business Verbs</h4><p class="text-slate-600 text-sm">Shortcuts for can, will, would, should, and have.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 17</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 20</span><h4 class="text-lg font-bold text-slate-900">Common Business Verbs</h4><p class="text-slate-600 text-sm">Shortcuts for can, will, would, should, and have.</p></div>
+                        <a href="chapter 4/lesson20.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 20</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 18</span><h4 class="text-lg font-bold text-slate-900">Prepositions and Conjunctions</h4><p class="text-slate-600 text-sm">Brief outlines for of, to, in, for, and, and but.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 18</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 21</span><h4 class="text-lg font-bold text-slate-900">Prepositions and Conjunctions</h4><p class="text-slate-600 text-sm">Brief outlines for of, to, in, for, and, and but.</p></div>
+                        <a href="chapter 4/lesson21.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 21</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 19</span><h4 class="text-lg font-bold text-slate-900">Office & Correspondence Shortcuts</h4><p class="text-slate-600 text-sm">Brief forms for business, dear, truly, and sincerely.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 19</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 22</span><h4 class="text-lg font-bold text-slate-900">Office & Correspondence Shortcuts</h4><p class="text-slate-600 text-sm">Brief forms for business, dear, truly, and sincerely.</p></div>
+                        <a href="chapter 4/lesson22.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 22</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 20</span><h4 class="text-lg font-bold text-slate-900">Brief Form Mastery Test</h4><p class="text-slate-600 text-sm">Speed vocabulary drills to ensure instant recall of all core brief forms.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 20</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 23</span><h4 class="text-lg font-bold text-slate-900">Brief Form Mastery Test</h4><p class="text-slate-600 text-sm">Speed vocabulary drills to ensure instant recall of all core brief forms.</p></div>
+                        <a href="chapter 4/lesson23.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 23</span><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 24</span><h4 class="text-lg font-bold text-slate-900">Brief Form Mastery Test</h4><p class="text-slate-600 text-sm">Speed vocabulary drills to ensure instant recall of all core brief forms.</p></div>
+                        <a href="chapter 4/lesson24.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 24</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -353,24 +647,28 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 21</span><h4 class="text-lg font-bold text-slate-900">Introduction to Phrase Building</h4><p class="text-slate-600 text-sm">The principles of connecting multiple words into continuous motion.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 21</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 25</span><h4 class="text-lg font-bold text-slate-900">Introduction to Phrase Building</h4><p class="text-slate-600 text-sm">The principles of connecting multiple words into continuous motion.</p></div>
+                        <a href="chapter 5/lesson25.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 25</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 22</span><h4 class="text-lg font-bold text-slate-900">Pronoun & Verb Phrases</h4><p class="text-slate-600 text-sm">Joining I will, you should, we have, and they can.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 22</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 26</span><h4 class="text-lg font-bold text-slate-900">Pronoun & Verb Phrases</h4><p class="text-slate-600 text-sm">Joining I will, you should, we have, and they can.</p></div>
+                        <a href="chapter 5/lesson26.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 26</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 23</span><h4 class="text-lg font-bold text-slate-900">Prepositional Phrase Clusters</h4><p class="text-slate-600 text-sm">Connecting to the, in the, of the, and for you.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 23</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 27</span><h4 class="text-lg font-bold text-slate-900">Prepositional Phrase Clusters</h4><p class="text-slate-600 text-sm">Connecting to the, in the, of the, and for you.</p></div>
+                        <a href="chapter 5/lesson27.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 27</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 24</span><h4 class="text-lg font-bold text-slate-900">Negative & Interrogative Phrases</h4><p class="text-slate-600 text-sm">Writing do not, cannot, will not, and have not efficiently.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 24</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 28</span><h4 class="text-lg font-bold text-slate-900">Negative & Interrogative Phrases</h4><p class="text-slate-600 text-sm">Writing do not, cannot, will not, and have not efficiently.</p></div>
+                        <a href="chapter 5/lesson28.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 28</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 25</span><h4 class="text-lg font-bold text-slate-900">Advanced Phrasography Drills</h4><p class="text-slate-600 text-sm">Combining multi-word business idioms into seamless outlines.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 25</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 29</span><h4 class="text-lg font-bold text-slate-900">Advanced Phrasography Drills</h4><p class="text-slate-600 text-sm">Combining multi-word business idioms into seamless outlines.</p></div>
+                        <a href="chapter 5/lesson29.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 29</span><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 30</span><h4 class="text-lg font-bold text-slate-900">Brief Form Mastery Test</h4><p class="text-slate-600 text-sm">Speed vocabulary drills to ensure instant recall of all core brief forms.</p></div>
+                        <a href="chapter 5/lesson30.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 30</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -383,24 +681,28 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 26</span><h4 class="text-lg font-bold text-slate-900">Executive Correspondence Setup</h4><p class="text-slate-600 text-sm">Formatting business letters, dates, and salutations in shorthand.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 26</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 31</span><h4 class="text-lg font-bold text-slate-900">Executive Correspondence Setup</h4><p class="text-slate-600 text-sm">Formatting business letters, dates, and salutations in shorthand.</p></div>
+                        <a href="chapter 6/lesson31.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 31</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 27</span><h4 class="text-lg font-bold text-slate-900">Legal & Administrative Vocabulary</h4><p class="text-slate-600 text-sm">Handling specialized terminology and rapid abbreviation shortcuts.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 27</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 32</span><h4 class="text-lg font-bold text-slate-900">Legal & Administrative Vocabulary</h4><p class="text-slate-600 text-sm">Handling specialized terminology and rapid abbreviation shortcuts.</p></div>
+                        <a href="chapter 6/lesson32.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 32</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 28</span><h4 class="text-lg font-bold text-slate-900">60 WPM Dictation Endurance</h4><p class="text-slate-600 text-sm">Sustained speed building exercises using the Audio Dictation Studio.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 28</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 33</span><h4 class="text-lg font-bold text-slate-900">60 WPM Dictation Endurance</h4><p class="text-slate-600 text-sm">Sustained speed building exercises using the Audio Dictation Studio.</p></div>
+                        <a href="chapter 6/lesson33.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 33</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 29</span><h4 class="text-lg font-bold text-slate-900">Transcription Accuracy Drills</h4><p class="text-slate-600 text-sm">Translating high-speed shorthand notes back into longhand text.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 29</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 34</span><h4 class="text-lg font-bold text-slate-900">Transcription Accuracy Drills</h4><p class="text-slate-600 text-sm">Translating high-speed shorthand notes back into longhand text.</p></div>
+                        <a href="chapter 6/lesson34.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 34</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
-                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 30</span><h4 class="text-lg font-bold text-slate-900">PASOA Certification Final Test</h4><p class="text-slate-600 text-sm">Comprehensive speed and accuracy examination for executive stenography.</p></div>
-                        <a href="#" onclick="event.preventDefault();" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 30</span><i class="fa-solid fa-arrow-right"></i></a>
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 35</span><h4 class="text-lg font-bold text-slate-900">PASOA Certification Final Test</h4><p class="text-slate-600 text-sm">Comprehensive speed and accuracy examination for executive stenography.</p></div>
+                        <a href="chapter 6/lesson35.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 35</span><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+                        <div class="space-y-3"><span class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full uppercase">Lesson 36</span><h4 class="text-lg font-bold text-slate-900">Brief Form Mastery Test</h4><p class="text-slate-600 text-sm">Speed vocabulary drills to ensure instant recall of all core brief forms.</p></div>
+                        <a href="chapter 6/lesson36.html" class="inline-flex items-center justify-between w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold transition group"><span>Start Lesson 36</span><i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -620,45 +922,283 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Folder / File Loader Bar -->
+        <section id="drop-zone" class="bg-white rounded-2xl border-2 border-dashed border-slate-300 hover:border-brand-500 p-6 transition shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h1 class="text-xl font-extrabold text-slate-900">
+                        <i class="fa-solid fa-folder-open text-brand-600 mr-2"></i>Load Your Dictation Audio Folder
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-600">
+                        Select your local <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">audio/</code> folder, pick multiple audio files, or drag &amp; drop <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">.mp3 / .wav / .ogg / .m4a</code> files here.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3 shrink-0">
+                    <label class="cursor-pointer px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow transition flex items-center">
+                        <i class="fa-solid fa-folder-plus mr-2"></i> Select Folder
+                        <input id="folder-input" type="file" webkitdirectory directory multiple accept="audio/*" class="hidden">
+                    </label>
+                    <label class="cursor-pointer px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold shadow transition flex items-center">
+                        <i class="fa-solid fa-file-audio mr-2"></i> Add Audio Files
+                        <input id="files-input" type="file" multiple accept="audio/*" class="hidden">
+                    </label>
+                </div>
+            </div>
+            <p id="manifest-status" class="text-xs text-slate-500 mt-3"></p>
+        </section>
+
+        <!-- Studio Grid: Track Library + Active Player -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Track Selector List -->
+            <aside class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col space-y-3">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+                        Available Audio (<span id="track-count">0</span>)
+                    </h2>
+                    <button id="clear-user-btn" onclick="clearUserTracks()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 hidden">
+                        Clear My Audio
+                    </button>
+                </div>
+
+                <!-- Source Filter Tabs -->
+                <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+                    <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn flex-1 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm">
+                        All
+                    </button>
+                    <button type="button" data-filter="permanent" onclick="setFilter('permanent')" class="filter-btn flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
+                        Hub Library
+                    </button>
+                    <button type="button" data-filter="custom" onclick="setFilter('custom')" class="filter-btn flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
+                        My Audio
+                    </button>
+                </div>
+
+                <ul id="playlist" class="space-y-2 max-h-[430px] overflow-y-auto pr-1"></ul>
+            </aside>
+
+            <!-- Active Dictation Player & Notes -->
+            <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <span id="current-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700">
+                            Hub Library
+                        </span>
+                        <h2 id="current-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5 truncate">
+                            Select a track to begin dictation
+                        </h2>
+                        <p id="current-meta" class="text-xs text-slate-500 mt-0.5"></p>
+                    </div>
+                </div>
+
+                <audio id="audio-player" preload="metadata" class="hidden"></audio>
+
+                <!-- Seek Bar & Timestamps -->
+                <div class="space-y-1.5">
+                    <input id="seek-bar" type="range" min="0" max="100" value="0" step="0.1"
+                           class="w-full accent-brand-600 cursor-pointer">
+                    <div class="flex justify-between text-xs font-mono text-slate-500">
+                        <span id="current-time">00:00</span>
+                        <span id="duration-time">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Transport & Loop Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button onclick="skipSeconds(-5)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="Back 5s">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> 5s
+                        </button>
+                        <button id="play-pause-btn" onclick="togglePlay()" disabled
+                                class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 text-white text-sm font-bold shadow transition flex items-center">
+                            <i id="play-pause-icon" class="fa-solid fa-play mr-2"></i>
+                            <span id="play-pause-label">Play</span>
+                        </button>
+                        <button onclick="skipSeconds(5)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition" title="Forward 5s">
+                            5s <i class="fa-solid fa-rotate-right ml-1"></i>
+                        </button>
+                    </div>
+
+                    <button id="loop-btn" onclick="toggleLoop()"
+                            class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition flex items-center">
+                        <i class="fa-solid fa-repeat mr-1.5"></i> Loop: <span id="loop-status" class="ml-1 text-slate-500">Off</span>
+                    </button>
+                </div>
+
+                <!-- Playback Speed Presets -->
+                <div class="pt-2 border-t border-slate-100">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        Playback Speed (<span id="speed-readout" class="text-brand-600">1.0x</span>)
+                    </label>
+                    <div class="flex flex-wrap gap-2" id="speed-buttons">
+                        <button type="button" data-speed="0.7" onclick="setSpeed(0.7)" class="speed-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">0.7x</button>
+                        <button type="button" data-speed="0.8" onclick="setSpeed(0.8)" class="speed-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">0.8x</button>
+                        <button type="button" data-speed="0.9" onclick="setSpeed(0.9)" class="speed-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">0.9x</button>
+                        <button type="button" data-speed="1" onclick="setSpeed(1)" class="speed-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white">1.0x</button>
+                        <button type="button" data-speed="1.15" onclick="setSpeed(1.15)" class="speed-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">1.15x</button>
+                        <button type="button" data-speed="1.3" onclick="setSpeed(1.3)" class="speed-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">1.3x</button>
+                    </div>
+                </div>
+
+                <!-- Transcription Scratchpad -->
+                <div class="pt-2 border-t border-slate-100 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="dictation-notes" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                            Transcription / Key Check Notes
+                        </label>
+                        <button type="button" onclick="document.getElementById('dictation-notes').value = ''" class="text-xs text-slate-500 hover:text-slate-700">
+                            Clear Notes
+                        </button>
+                    </div>
+                    <textarea id="dictation-notes" rows="4" placeholder="Type your transcription here after writing your steno outlines..."
+                              class="w-full rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 p-3 text-sm outline-none"></textarea>
+                </div>
+            </section>
+        </div>
+    </main>
             </div>
         </section>
 
-        <!-- ================= PAGE 4: TIPS & GUIDANCE ================= -->
-        <section id="section-tips" class="section-view hidden space-y-8">
-            <div class="border-b border-slate-200 pb-5">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Tips & Guidance</h2>
-                <p class="text-slate-600 text-sm mt-1">Recommended supplies, practice routines, and common mistakes to avoid in Gregg Shorthand.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-                    <h3 class="text-xl font-bold text-slate-900 flex items-center"><i class="fa-solid fa-pen text-brand-600 mr-2.5"></i> Recommended Supplies</h3>
-                    <ul class="space-y-4 text-sm text-slate-600">
-                        <li class="flex items-start"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 mr-3 flex-shrink-0"></i><div><strong class="text-slate-900">Pens:</strong> Fine-point fountain pens or smooth gel pens (0.5mm).</div></li>
-                        <li class="flex items-start"><i class="fa-solid fa-circle-check text-emerald-500 mt-1 mr-3 flex-shrink-0"></i><div><strong class="text-slate-900">Notebooks:</strong> Steno notebooks with vertical center lines and green-tinted paper.</div></li>
-                    </ul>
+        <!-- ================= UPDATES & NEWS ================= -->
+        <section id="section-updates" class="section-view hidden min-w-0 overflow-x-hidden">
+            <div class="max-w-4xl mx-auto w-full space-y-8 min-w-0">
+                <div class="border-b border-slate-200 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+                    <div class="min-w-0">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Website Updates &amp; News</h2>
+                        <p class="text-slate-600 text-sm mt-1">See what's new, improved, or fixed across GRND Steno Learning Hub.</p>
+                    </div>
+                    <button type="button" onclick="toggleUpdateComposer()"
+                        class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center shadow-sm shrink-0">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Send Update News
+                    </button>
                 </div>
-                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
-                    <h3 class="text-xl font-bold text-slate-900 flex items-center"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-2.5"></i> Common Mistakes to Avoid</h3>
-                    <ul class="space-y-4 text-sm text-slate-600">
-                        <li class="flex items-start"><i class="fa-solid fa-circle-xmark text-red-500 mt-1 mr-3 flex-shrink-0"></i><div><strong class="text-slate-900">Drawing Strokes:</strong> Avoid slow, deliberate drawing. Shorthand relies on continuous cursive motion.</div></li>
-                        <li class="flex items-start"><i class="fa-solid fa-circle-xmark text-red-500 mt-1 mr-3 flex-shrink-0"></i><div><strong class="text-slate-900">Incorrect Proportions:</strong> Failing to distinguish between small (S), medium (F), and large (V) curves.</div></li>
-                    </ul>
+
+                <!-- Quick Update News Composer -->
+                <div id="update-composer" class="hidden bg-white p-6 rounded-2xl border border-brand-200 shadow-sm space-y-4 w-full min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-base font-bold text-slate-900">
+                            <i class="fa-solid fa-bullhorn text-brand-600 mr-2"></i>Create &amp; Send Update Announcement
+                        </h3>
+                        <button type="button" onclick="toggleUpdateComposer()" class="text-xs text-slate-400 hover:text-slate-600">
+                            Close
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <input id="upd-version" type="text" placeholder="Version (e.g. v1.4)"
+                            class="w-full min-w-0 rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500">
+                        <input id="upd-tag" type="text" placeholder="Tag (e.g. New Feature, Fix, Lesson)"
+                            class="w-full min-w-0 rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500">
+                        <input id="upd-title" type="text" placeholder="Update headline"
+                            class="w-full min-w-0 rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500">
+                    </div>
+
+                    <textarea id="upd-notes" rows="3" placeholder="Write bullet points or a short note about what changed..."
+                        class="w-full min-w-0 rounded-xl border border-slate-200 p-3 text-sm outline-none focus:border-brand-500"></textarea>
+
+                    <input id="upd-recipients" type="text" placeholder="Optional: recipient emails (comma-separated) for email draft"
+                        class="w-full min-w-0 rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500">
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="button" onclick="publishLocalPreviewUpdate()"
+                            class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-plus mr-1.5"></i> Add to Feed (Preview)
+                        </button>
+                        <button type="button" onclick="copyUpdateAnnouncement()"
+                            class="px-4 py-2 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-copy mr-1.5"></i> Copy Announcement Text
+                        </button>
+                        <button type="button" onclick="sendUpdateViaEmail()"
+                            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition">
+                            <i class="fa-solid fa-envelope mr-1.5"></i> Open Email Draft
+                        </button>
+                        <span id="update-feedback" class="text-xs font-semibold text-emerald-600"></span>
+                    </div>
                 </div>
+
+                <!-- Updates Timeline Container -->
+                <div id="updates-feed" class="space-y-5 w-full min-w-0"></div>
             </div>
         </section>
+        
 
         <!-- ================= PAGE 5: ABOUT US ================= -->
-        <section id="section-about" class="section-view hidden space-y-8">
-            <div class="max-w-3xl mx-auto bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 shadow-sm space-y-8">
-                <div class="text-center space-y-3">
-                    <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl mx-auto flex items-center justify-center text-3xl font-bold shadow-md">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">About GRND Steno Learning Hub</h2>
-                    <p class="text-slate-600 text-sm">Created to support PASOA students and shorthand beginners.</p>
+        <section id="section-about" class="section-view hidden min-w-0">
+            <div class="max-w-6xl mx-auto space-y-10">
+                <!-- Header / Intro -->
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold uppercase tracking-wider">
+                        The Team Behind GRND
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">About Us</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        We are the creators of the <strong>GRND Steno Learning Hub</strong>—a platform built to help PASOA students and Gregg Shorthand beginners practice strokes, dictation speeds, and typing accuracy in one place.
+                    </p>
                 </div>
-                <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
-                    <p>The <strong>GRND Steno Learning Hub</strong> was built to provide an intuitive digital training platform for students learning Gregg Shorthand.</p>
+
+                <!-- 4-Member Team Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Member 1: Benedict Joshua G. Datay -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="aspect-square bg-slate-100 relative overflow-hidden">
+                            <img src="../owners/benedict.jfif" alt="Benedict Joshua G. Datay"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col text-center">
+                            <h3 class="text-base font-bold text-slate-900">Benedict Joshua G. Datay</h3>
+                            <p class="text-xs font-semibold text-brand-600 uppercase tracking-wide mt-0.5">Developer &amp; Creator</p>
+                            <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                                Built the core website structure, local account features, interactive practice tools, and overall user experience for the hub.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Member 2: Gretche Marquez Regaspi -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="aspect-square bg-slate-100 relative overflow-hidden">
+                            <img src="../owners/Gretchen.png" alt="Gretchen Marquez Regaspi"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col text-center">
+                            <h3 class="text-base font-bold text-slate-900">Gretchen Marquez Regaspi</h3>
+                            <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wide mt-0.5">Content &amp; Research</p>
+                            <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                                Organizes Gregg Shorthand lessons, study notes, and practice materials to keep every chapter clear and beginner-friendly.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Member 3: Leica Marielle -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="aspect-square bg-slate-100 relative overflow-hidden">
+                            <img src="../owners/leica.jpg" alt="Leica Marielle"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col text-center">
+                            <h3 class="text-base font-bold text-slate-900">Leica Marielle</h3>
+                            <p class="text-xs font-semibold text-violet-600 uppercase tracking-wide mt-0.5">UI &amp; Creative Design</p>
+                            <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                                Focuses on visual layout, readability, and presentation details so the learning hub looks clean and welcoming on any device.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Member 4: Yasha Alisa Ferreras Galaura -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                        <div class="aspect-square bg-slate-100 relative overflow-hidden">
+                            <img src="../owners/yash.png" alt="Yasha Alisa Ferreras Galaura"
+                                class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col text-center">
+                            <h3 class="text-base font-bold text-slate-900">Yasha Alisa Ferreras Galaura</h3>
+                            <p class="text-xs font-semibold text-rose-600 uppercase tracking-wide mt-0.5">Documentation &amp; QA</p>
+                            <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                                Tests features, reviews lessons and updates for accuracy, and helps coordinate the team's classroom demonstration.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -671,6 +1211,104 @@
             <p>&copy; 2026 GRND Steno Learning Hub. Designed for PASOA Students & Beginners.</p>
         </div>
     </footer>
+
+    <!-- ================= LOCAL DEMO AUTH MODAL ================= -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50">
+                <h3 class="text-base font-bold text-slate-900">
+                    <i class="fa-solid fa-user-shield text-brand-600 mr-2"></i>GRND Steno Account
+                </h3>
+                <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="flex border-b border-slate-200">
+                <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')"
+                    class="flex-1 py-3 text-sm font-bold text-brand-600 border-b-2 border-brand-600 bg-brand-50/30 transition">
+                    Sign In
+                </button>
+                <button type="button" id="auth-tab-signup" onclick="switchAuthTab('signup')"
+                    class="flex-1 py-3 text-sm font-semibold text-slate-500 hover:text-slate-700 border-b-2 border-transparent transition">
+                    Create Account
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <!-- Status / Error Message -->
+                <div id="auth-message" class="hidden text-xs font-semibold px-3 py-2 rounded-lg"></div>
+
+                <!-- SIGN IN FORM -->
+                <form id="auth-login-form" onsubmit="handleLoginSubmit(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+                        <input id="login-email" type="email" required placeholder="benedictjoshuadatay@gmail.com"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                        <input id="login-password" type="password" required placeholder="Enter password"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500">
+                    </div>
+                    <button type="submit"
+                        class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-bold transition shadow-sm">
+                        Sign In
+                    </button>
+                </form>
+
+                <!-- SIGN UP FORM -->
+                <form id="auth-signup-form" onsubmit="handleSignUpSubmit(event)" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                        <input id="signup-name" type="text" required placeholder="e.g. Maria Santos"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+                        <input id="signup-email" type="email" required placeholder="maria@example.com"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                        <input id="signup-password" type="password" required placeholder="Create a password"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Account Role</label>
+                        <select id="signup-role"
+                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-brand-500 bg-white">
+                            <option value="student">Student</option>
+                            <option value="instructor">Instructor (Can Send Update News)</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold transition shadow-sm">
+                        Create Account
+                    </button>
+                </form>
+
+                <!-- Presentation Quick-Fill Buttons -->
+                <div class="pt-3 border-t border-slate-100 space-y-2">
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-center">
+                        Quick Demo Fill (For Presentation)
+                    </p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="fillDemoAccount('student')"
+                            class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition">
+                            Sample Student
+                        </button>
+                        <button type="button" onclick="fillDemoAccount('instructor')"
+                            class="px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg text-xs font-semibold transition">
+                            Sample Instructor
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- External JavaScript File -->
     <script src="script.js"></script>
