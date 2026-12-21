@@ -1441,3 +1441,330 @@ function resetLocalDemoData() {
     localStorage.removeItem('grnd_demo_session_v1');
     window.location.reload();
 }
+
+const CHALLENGE_BEST_KEY = 'grnd_challenge_best_v1';
+
+const CHALLENGE_DIFFICULTIES = {
+    100: 'Easy',
+    85: 'Normal',
+    60: 'Hard',
+    40: 'Extreme'
+};
+
+// Put your shorthand passage images in images/challenges/ (passage-1.png .. passage-20.png)
+const CHALLENGE_DECK = [
+    { id: 'c1', image: '../challenge/passage-1.png', label: 'Passage #1', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c2', image: '../challenge/passage-2.png', label: 'Passage #2', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c3', image: '../challenge/passage-3.png', label: 'Passage #3', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c4', image: '../challenge/passage-4.png', label: 'Passage #4', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c5', image: '../challenge/passage-5.png', label: 'Passage #5', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c6', image: '../challenge/passage-6.png', label: 'Passage #6', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c7', image: '../challenge/passage-7.png', label: 'Passage #7', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c8', image: '../challenge/passage-8.png', label: 'Passage #8', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c9', image: '../challenge/passage-9.png', label: 'Passage #9', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c10', image: '../challenge/passage-10.png', label: 'Passage #10', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c11', image: '../challenge/passage-11.png', label: 'Passage #11', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c12', image: '../challenge/passage-12.png', label: 'Passage #12', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c13', image: '../challenge/passage-13.png', label: 'Passage #13', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c14', image: '../challenge/passage-14.png', label: 'Passage #14', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c15', image: '../challenge/passage-15.png', label: 'Passage #15', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c16', image: '../challenge/passage-16.png', label: 'Passage #16', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c17', image: '../challenge/passage-17.png', label: 'Passage #17', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c18', image: '../challenge/passage-18.png', label: 'Passage #18', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c19', image: '../challenge/passage-19.png', label: 'Passage #19', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c20', image: '../challenge/passage-20.png', label: 'Passage #20', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' }
+];
+
+let chalState = {
+    active: false,
+    queue: [],
+    index: 0,
+    score: 0,
+    streak: 0,
+    bestStreak: 0,
+    completedCount: 0,
+    secondsPerCard: 100,
+    timeLeft: 100,
+    hintUsed: false,
+    timerId: null,
+    history: []
+};
+
+function makeFallbackSvg(label) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="160" viewBox="0 0 360 160">
+        <rect width="360" height="160" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+        <line x1="20" y1="62" x2="340" y2="62" stroke="#e2e8f0" stroke-width="1.5"/>
+        <line x1="20" y1="106" x2="340" y2="106" stroke="#cbd5e1" stroke-width="1.5"/>
+        <path d="M75 104 Q140 35 205 92 T295 66" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+        <text x="180" y="144" text-anchor="middle" font-size="12" fill="#64748b" font-family="sans-serif">Add image: ${label}</text>
+    </svg>`;
+    return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function loadChallengeBest() {
+    const best = Number(localStorage.getItem(CHALLENGE_BEST_KEY) || 0);
+    const el = document.getElementById('chal-best');
+    if (el) el.textContent = String(best);
+    return best;
+}
+
+function startChallengeMode() {
+    clearInterval(chalState.timerId);
+    const rounds = Math.min(
+        Number(document.getElementById('chal-rounds-select')?.value || 5),
+        CHALLENGE_DECK.length
+    );
+    const secondsPerCard = Number(document.getElementById('chal-difficulty-select')?.value || 100);
+
+    chalState = {
+        active: true,
+        queue: shuffleArray(CHALLENGE_DECK).slice(0, rounds),
+        index: 0,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        completedCount: 0,
+        secondsPerCard,
+        timeLeft: secondsPerCard,
+        hintUsed: false,
+        timerId: null,
+        history: []
+    };
+
+    document.getElementById('chal-lobby')?.classList.add('hidden');
+    document.getElementById('chal-summary')?.classList.add('hidden');
+    document.getElementById('chal-arena')?.classList.remove('hidden');
+    loadChallengeCard();
+}
+
+function loadChallengeCard() {
+    const card = chalState.queue[chalState.index];
+    if (!card) return endChallengeMode(false);
+
+    chalState.hintUsed = false;
+    chalState.timeLeft = chalState.secondsPerCard;
+
+    updateChallengeHUD();
+    document.getElementById('chal-feedback')?.classList.add('hidden');
+
+    const hintEl = document.getElementById('chal-hint-text');
+    const hintBtn = document.getElementById('chal-hint-btn');
+    if (hintEl) hintEl.classList.add('hidden');
+    if (hintBtn) hintBtn.disabled = false;
+
+    const diffLabel = CHALLENGE_DIFFICULTIES[chalState.secondsPerCard] || 'Custom';
+    const catEl = document.getElementById('chal-category');
+    if (catEl) catEl.textContent = `${card.label} • ${card.category} • ${diffLabel}`;
+
+    const timerTxt = document.getElementById('chal-timer-text');
+    const timerBar = document.getElementById('chal-timer-bar');
+    if (timerTxt) timerTxt.textContent = `${Math.ceil(chalState.timeLeft)}s`;
+    if (timerBar) {
+        timerBar.style.width = '100%';
+        timerBar.className = 'h-full transition-all duration-200 bg-brand-600';
+    }
+
+    const imgEl = document.getElementById('chal-image');
+    if (imgEl) {
+        imgEl.classList.add('opacity-0', 'scale-95');
+        imgEl.onerror = () => {
+            imgEl.onerror = null;
+            imgEl.src = makeFallbackSvg(card.label);
+        };
+        imgEl.src = card.image;
+        requestAnimationFrame(() => imgEl.classList.remove('opacity-0', 'scale-95'));
+    }
+
+    const input = document.getElementById('chal-answer-input');
+    if (input) {
+        input.value = '';
+        input.disabled = false;
+        input.focus();
+    }
+
+    startChallengeTimer();
+}
+
+function startChallengeTimer() {
+    clearInterval(chalState.timerId);
+    const tickMs = 250;
+    chalState.timerId = setInterval(() => {
+        chalState.timeLeft = Math.max(0, chalState.timeLeft - tickMs / 1000);
+        const pct = (chalState.timeLeft / chalState.secondsPerCard) * 100;
+        const bar = document.getElementById('chal-timer-bar');
+        const txt = document.getElementById('chal-timer-text');
+        if (bar) {
+            bar.style.width = `${pct}%`;
+            bar.className = `h-full transition-all duration-200 ${pct < 30 ? 'bg-rose-500' : 'bg-brand-600'}`;
+        }
+        if (txt) txt.textContent = `${Math.ceil(chalState.timeLeft)}s`;
+
+        if (chalState.timeLeft <= 0) {
+            clearInterval(chalState.timerId);
+            resolveChallengeCard('', true);
+        }
+    }, tickMs);
+}
+
+function completeChallengeCard() {
+    if (!chalState.active) return;
+    clearInterval(chalState.timerId);
+    const text = document.getElementById('chal-answer-input')?.value.trim() || '';
+    resolveChallengeCard(text, false);
+}
+
+function useChallengeHint() {
+    const card = chalState.queue[chalState.index];
+    if (!card || chalState.hintUsed) return;
+    chalState.hintUsed = true;
+    chalState.score = Math.max(0, chalState.score - 25);
+
+    const hintEl = document.getElementById('chal-hint-text');
+    const hintBtn = document.getElementById('chal-hint-btn');
+    if (hintEl) {
+        hintEl.textContent = `Tip: ${card.hint}`;
+        hintEl.classList.remove('hidden');
+    }
+    if (hintBtn) hintBtn.disabled = true;
+    updateChallengeHUD();
+}
+
+function skipChallengeCard() {
+    if (!chalState.active) return;
+    clearInterval(chalState.timerId);
+    resolveChallengeCard('', false, true);
+}
+
+function resolveChallengeCard(draftText, timedOut, skipped = false) {
+    const card = chalState.queue[chalState.index];
+    const input = document.getElementById('chal-answer-input');
+    if (input) input.disabled = true;
+
+    const feedback = document.getElementById('chal-feedback');
+    const diffLabel = CHALLENGE_DIFFICULTIES[chalState.secondsPerCard] || 'Custom';
+    const diffMultiplier = chalState.secondsPerCard === 40 ? 1.6
+        : chalState.secondsPerCard === 60 ? 1.35
+        : chalState.secondsPerCard === 85 ? 1.15 : 1;
+
+    if (!timedOut && !skipped) {
+        chalState.streak += 1;
+        chalState.bestStreak = Math.max(chalState.bestStreak, chalState.streak);
+        chalState.completedCount += 1;
+        const timeBonus = Math.round(chalState.timeLeft * 2);
+        const streakBonus = (chalState.streak - 1) * 25;
+        const gained = Math.round((150 + timeBonus + streakBonus) * diffMultiplier);
+        chalState.score += gained;
+
+        if (feedback) {
+            feedback.className = 'p-3.5 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+            feedback.textContent = `${card.label} logged (${diffLabel})! +${gained} pts`;
+        }
+    } else {
+        chalState.streak = 0;
+        if (feedback) {
+            feedback.className = 'p-3.5 rounded-xl text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+            feedback.textContent = timedOut
+                ? `Time's up on ${card.label} — moving to next passage.`
+                : `Skipped ${card.label}.`;
+        }
+    }
+
+    feedback?.classList.remove('hidden');
+    chalState.history.push({
+        label: card.label,
+        draft: draftText ? `${draftText.slice(0, 70)}${draftText.length > 70 ? '…' : ''}` : (timedOut ? 'Time expired' : 'Skipped'),
+        completed: !timedOut && !skipped
+    });
+
+    updateChallengeHUD();
+
+    setTimeout(() => {
+        chalState.index += 1;
+        if (chalState.index < chalState.queue.length) {
+            loadChallengeCard();
+        } else {
+            endChallengeMode(false);
+        }
+    }, 1100);
+}
+
+function updateChallengeHUD() {
+    const total = chalState.queue.length || 5;
+    const currentRound = chalState.active ? Math.min(chalState.index + 1, total) : 0;
+    document.getElementById('chal-score').textContent = String(chalState.score);
+    document.getElementById('chal-streak').textContent = `${chalState.streak}🔥`;
+    document.getElementById('chal-round').textContent = `${currentRound}/${total}`;
+    loadChallengeBest();
+}
+
+function endChallengeMode(aborted) {
+    clearInterval(chalState.timerId);
+    chalState.active = false;
+    document.getElementById('chal-arena')?.classList.add('hidden');
+
+    if (aborted) {
+        resetChallengeLobby();
+        return;
+    }
+
+    const prevBest = loadChallengeBest();
+    if (chalState.score > prevBest) {
+        localStorage.setItem(CHALLENGE_BEST_KEY, String(chalState.score));
+    }
+    loadChallengeBest();
+
+    const rate = chalState.queue.length ? chalState.completedCount / chalState.queue.length : 0;
+    const rank = rate >= 0.85 ? 'Speed Stenographer' : rate >= 0.6 ? 'Steady Transcriber' : 'Steno Scout';
+
+    document.getElementById('chal-rank-badge').textContent = rank;
+    document.getElementById('chal-final-score').textContent = String(chalState.score);
+    document.getElementById('chal-final-correct').textContent = `${chalState.completedCount}/${chalState.queue.length}`;
+    document.getElementById('chal-final-streak').textContent = String(chalState.bestStreak);
+
+    const list = document.getElementById('chal-review-list');
+    if (list) {
+        list.innerHTML = chalState.history.map(item => `
+            <div class="flex items-center justify-between gap-3 bg-slate-800/80 px-3.5 py-2 rounded-lg">
+                <span class="font-bold text-white shrink-0">${item.label}</span>
+                <span class="truncate ${item.completed ? 'text-emerald-400' : 'text-amber-300'}">
+                    ${item.completed ? '✓ Completed' : item.draft}
+                </span>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('chal-summary')?.classList.remove('hidden');
+}
+
+function resetChallengeLobby() {
+    clearInterval(chalState.timerId);
+    chalState.active = false;
+    document.getElementById('chal-arena')?.classList.add('hidden');
+    document.getElementById('chal-summary')?.classList.add('hidden');
+    document.getElementById('chal-lobby')?.classList.remove('hidden');
+    loadChallengeBest();
+}
+
+function toggleChallengeImageZoom() {
+    const img = document.getElementById('chal-image');
+    if (!img) return;
+    const zoomed = img.dataset.zoomed === 'true';
+    img.dataset.zoomed = String(!zoomed);
+
+    img.classList.toggle('max-w-3xl', zoomed);
+    img.classList.toggle('max-h-[420px]', zoomed);
+    img.classList.toggle('max-w-none', !zoomed);
+    img.classList.toggle('w-[150%]', !zoomed);
+    img.classList.toggle('max-h-none', !zoomed);
+    img.classList.toggle('cursor-zoom-in', zoomed);
+    img.classList.toggle('cursor-zoom-out', !zoomed);
+}
