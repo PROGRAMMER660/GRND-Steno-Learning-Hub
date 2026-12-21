@@ -1453,26 +1453,26 @@ const CHALLENGE_DIFFICULTIES = {
 
 // Put your shorthand passage images in images/challenges/ (passage-1.png .. passage-20.png)
 const CHALLENGE_DECK = [
-    { id: 'c1', image: '../challenge/passage-1.png', label: 'Passage #1', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c2', image: '../challenge/passage-2.png', label: 'Passage #2', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c3', image: '../challenge/passage-3.png', label: 'Passage #3', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c4', image: '../challenge/passage-4.png', label: 'Passage #4', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c5', image: '../challenge/passage-5.png', label: 'Passage #5', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c6', image: '../challenge/passage-6.png', label: 'Passage #6', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c7', image: '../challenge/passage-7.png', label: 'Passage #7', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c8', image: '../challenge/passage-8.png', label: 'Passage #8', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c9', image: '../challenge/passage-9.png', label: 'Passage #9', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c10', image: '../challenge/passage-10.png', label: 'Passage #10', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c11', image: '../challenge/passage-11.png', label: 'Passage #11', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c12', image: '../challenge/passage-12.png', label: 'Passage #12', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c13', image: '../challenge/passage-13.png', label: 'Passage #13', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c14', image: '../challenge/passage-14.png', label: 'Passage #14', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c15', image: '../challenge/passage-15.png', label: 'Passage #15', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c16', image: '../challenge/passage-16.png', label: 'Passage #16', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c17', image: '../challenge/passage-17.png', label: 'Passage #17', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c18', image: '../challenge/passage-18.png', label: 'Passage #18', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c19', image: '../challenge/passage-19.png', label: 'Passage #19', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
-    { id: 'c20', image: '../challenge/passage-20.png', label: 'Passage #20', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' }
+    { id: 'c1', image: 'challenge/passage-1.png', label: 'Passage #1', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c2', image: 'challenge/passage-2.png', label: 'Passage #2', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c3', image: 'challenge/passage-3.png', label: 'Passage #3', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c4', image: 'challenge/passage-4.png', label: 'Passage #4', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c5', image: 'challenge/passage-5.png', label: 'Passage #5', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c6', image: 'challenge/passage-6.png', label: 'Passage #6', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c7', image: 'challenge/passage-7.png', label: 'Passage #7', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c8', image: 'challenge/passage-8.png', label: 'Passage #8', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c9', image: 'challenge/passage-9.png', label: 'Passage #9', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c10', image: 'challenge/passage-10.png', label: 'Passage #10', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c11', image: 'challenge/passage-11.png', label: 'Passage #11', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c12', image: 'challenge/passage-12.png', label: 'Passage #12', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c13', image: 'challenge/passage-13.png', label: 'Passage #13', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c14', image: 'challenge/passage-14.png', label: 'Passage #14', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c15', image: 'challenge/passage-15.png', label: 'Passage #15', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c16', image: 'challenge/passage-16.png', label: 'Passage #16', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c17', image: 'challenge/passage-17.png', label: 'Passage #17', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c18', image: 'challenge/passage-18.png', label: 'Passage #18', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c19', image: 'challenge/passage-19.png', label: 'Passage #19', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' },
+    { id: 'c20', image: 'challenge/passage-20.png', label: 'Passage #20', category: '60-100w Passage', hint: 'Timed self-check • Focus on proportions & phrasing' }
 ];
 
 let chalState = {
