@@ -330,20 +330,20 @@ function handleContactSubmit(e) {
 
 // Custom Audio Studio Logic (only attaches if audio studio elements exist on page)
 const PERMANENT_AUDIO_TRACKS = [
-    { id: 'perm-1', title: 'Drill 1:' , src: 'audio/Drill1.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-2', title: 'Drill 2:' , src: 'audio/Drill2.m4a', meta: 'Chapter 1 • 50 WPM' },
-    { id: 'perm-3', title: 'Drill 3:' , src: 'audio/Drill3.m4a', meta: 'Chapter 1 • 60 WPM' },
-    { id: 'perm-4', title: 'Drill 4:' , src: 'audio/Drill4.m4a', meta: 'Chapter 4 • 70 WPM' },
-    { id: 'perm-5', title: 'Drill 5:' , src: 'audio/Drill5.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-6', title: 'Drill 6:' , src: 'audio/Drill6.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-7', title: 'Drill 7:' , src: 'audio/Drill7.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-8', title: 'Drill 8:' , src: 'audio/Drill8.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-9', title: 'Drill 9:' , src: 'audio/Drill9.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-10', title: 'Drill 10:' , src: 'audio/Drill10.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-11', title: 'Drill 11:' , src: 'audio/Drill11.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-12', title: 'Drill 12:' , src: 'audio/Drill12.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-13', title: 'Drill 13:' , src: 'audio/Drill13.m4a', meta: 'Chapter 1 • 40 WPM' },
-    { id: 'perm-14', title: 'Drill 14:' , src: 'audio/Drill14.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-1', title: 'Drill 1:' , src: 'audio/drill1.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-2', title: 'Drill 2:' , src: 'audio/drill2.m4a', meta: 'Chapter 1 • 50 WPM' },
+    { id: 'perm-3', title: 'Drill 3:' , src: 'audio/drill3.m4a', meta: 'Chapter 1 • 60 WPM' },
+    { id: 'perm-4', title: 'Drill 4:' , src: 'audio/drill4.m4a', meta: 'Chapter 4 • 70 WPM' },
+    { id: 'perm-5', title: 'Drill 5:' , src: 'audio/drill5.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-6', title: 'Drill 6:' , src: 'audio/drill6.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-7', title: 'Drill 7:' , src: 'audio/drill7.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-8', title: 'Drill 8:' , src: 'audio/drill8.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-9', title: 'Drill 9:' , src: 'audio/drill9.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-10', title: 'Drill 10:' , src: 'audio/drill10.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-11', title: 'Drill 11:' , src: 'audio/drill11.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-12', title: 'Drill 12:' , src: 'audio/drill12.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-13', title: 'Drill 13:' , src: 'audio/drill13.m4a', meta: 'Chapter 1 • 40 WPM' },
+    { id: 'perm-14', title: 'Drill 14:' , src: 'audio/drill14.m4a', meta: 'Chapter 1 • 40 WPM' },
 ];
 
 const AUDIO_EXTS = /\.(mp3|wav|ogg|m4a|aac|flac|webm)$/i;
